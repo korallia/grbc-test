@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package robot;
+
+service RobotService {
+  rpc StreamPosition(PositionRequest) returns (stream PositionUpdate);
+}
+
+message PositionRequest {
+  string robot_id = 1;
+}
+
+message PositionUpdate {
+  float latitude = 1;
+  float longitude = 2;
+  string timestamp = 3;
+}

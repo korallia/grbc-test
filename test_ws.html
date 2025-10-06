@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test WebSocket</title>
+</head>
+<body>
+  <h2>Position du robot</h2>
+  <pre id="output"></pre>
+
+  <table id="positionTable">
+  <thead>
+    <tr><th>Latitude</th><th>Longitude</th><th>Timestamp</th></tr>
+  </thead>
+  <tbody id="dataBody"></tbody>
+</table>
+
+<script>
+    const ws = new WebSocket("ws://localhost:8000/ws");
+
+    ws.onmessage = function(event) {
+        const data = JSON.parse(event.data); // ← convertir la chaîne JSON en objet JS
+
+        const newRow = `
+            <tr>
+                <td>${data.latitude}</td>
+                <td>${data.longitude}</td>
+                <td>${data.timestamp}</td>
+            </tr>
+        `;
+        document.getElementById("dataBody").innerHTML += newRow;
+    };
+</script>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding-top: 20px;
+  }
+
+  h2 {
+    margin-bottom: 30px;
+  }
+
+  table {
+    margin: 0 auto;
+    border-collapse: separate;
+    border-spacing: 20px 10px; /* 20px entre colonnes, 10px entre lignes */
+  }
+
+  th {
+    font-weight: bold;
+    font-size: 18px;
+    padding-bottom: 10px;
+  }
+
+  td {
+    font-size: 16px;
+    padding: 6px 10px;
+  }
+</style>
+
+</body>
+</html>
